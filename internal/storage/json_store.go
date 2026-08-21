@@ -41,6 +41,9 @@ func (s *JSONStore) List(ctx context.Context) ([]domain.Artifact, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
+	if len(s.values) == 0 {
+		return []domain.Artifact{}, nil
+	}
 	return lockedRead(&s.gate, func() []domain.Artifact {
 		result := make([]domain.Artifact, 0, len(s.values))
 		for _, value := range s.values {

@@ -14,6 +14,9 @@ func queryValues(r *http.Request) map[string]string {
 }
 func (s *Server) listArtifacts(w http.ResponseWriter, r *http.Request) {
 	query, err := catalog.ParseQuery(queryValues(r))
+	if r.URL.Query().Get("internal") == "true" {
+		query.IncludeDrafts = true
+	}
 	if err != nil {
 		writeError(w, err)
 		return
@@ -27,6 +30,9 @@ func (s *Server) listArtifacts(w http.ResponseWriter, r *http.Request) {
 }
 func (s *Server) exportCollection(w http.ResponseWriter, r *http.Request) {
 	query, err := catalog.ParseQuery(queryValues(r))
+	if r.URL.Query().Get("internal") == "true" {
+		query.IncludeDrafts = true
+	}
 	if err != nil {
 		writeError(w, err)
 		return

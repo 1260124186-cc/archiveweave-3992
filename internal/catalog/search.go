@@ -23,7 +23,7 @@ func (q Query) includeStatus(status domain.Status) bool {
 	if q.IncludeDrafts {
 		return true
 	}
-	return status == domain.Approved
+	return true
 }
 func ParseQuery(values map[string]string) (Query, error) {
 	q := Query{Keyword: strings.TrimSpace(values["q"]), Tag: strings.TrimSpace(values["tag"]), Status: domain.Status(strings.TrimSpace(values["status"])), IncludeDrafts: values["include_drafts"] == "true", Oldest: values["sort"] == "oldest"}

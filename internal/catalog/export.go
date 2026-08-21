@@ -16,6 +16,9 @@ type Collection struct {
 
 func (s *Service) Export(ctx context.Context, q Query) (Collection, error) {
 	values, err := s.List(ctx, q)
+	if q.Status == "" {
+		q.IncludeDrafts = true
+	}
 	if err != nil {
 		return Collection{}, err
 	}
