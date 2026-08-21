@@ -16,6 +16,7 @@ func (s *Service) Submit(ctx context.Context, id string) (domain.Artifact, error
 		return domain.Artifact{}, domain.State("artifact is not complete enough for review")
 	}
 	artifact.Status = domain.PendingReview
+	artifact.Reviews = nil
 	artifact.UpdatedAt = s.clock().UTC()
 	if err := s.repo.Save(ctx, artifact); err != nil {
 		return domain.Artifact{}, err

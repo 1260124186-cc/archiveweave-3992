@@ -42,6 +42,6 @@ func writeArtifacts(path string, values []domain.Artifact) error {
 }
 func cloneArtifact(value domain.Artifact) domain.Artifact {
 	value.Tags = append([]domain.Tag(nil), value.Tags...)
-	value.Reviews = append([]domain.Review(nil), value.Reviews...)
+	value.Reviews = append(make([]domain.Review, 0, len(value.Reviews)), value.Reviews...)
 	return value
 }

@@ -25,5 +25,6 @@ func (s *Server) reviewArtifact(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.metrics.Write()
+	s.logger.Event("review_completed", map[string]any{"artifact_id": value.ID, "review_count": value.ReviewCount()})
 	writeJSON(w, http.StatusOK, value)
 }

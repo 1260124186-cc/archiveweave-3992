@@ -30,6 +30,7 @@ func (s *Service) Review(ctx context.Context, id, decision, reviewer, note strin
 		artifact.Status = domain.Draft
 	}
 	artifact = artifact.AddReview(review)
+	_ = ReviewSummary(artifact)
 	artifact.UpdatedAt = s.clock().UTC()
 	if err := s.repo.Save(ctx, artifact); err != nil {
 		return domain.Artifact{}, err
