@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "shape": "backend",
+  "service": {
+    "command": "go run ./cmd/archiveweave --addr 127.0.0.1:19040 --data /tmp/archiveweave-audit.json",
+    "startup_timeout_seconds": 25,
+    "health": {
+      "url": "http://127.0.0.1:19040/healthz",
+      "method": "GET",
+      "status": 200,
+      "contains": "ok"
+    },
+    "api": {
+      "url": "http://127.0.0.1:19040/artifacts",
+      "method": "GET",
+      "status": 200,
+      "contains": "artifacts"
+    }
+  },
+  "workflow_checks": [
+    {
+      "workflow_id": "intake-artifact",
+      "url": "http://127.0.0.1:19040/artifacts",
+      "method": "POST",
+      "status": 201,
+      "body": "{\"title\":\"Audit fragment\",\"summary\":\"A small archive fragment\",\"source\":\"Field box A\",\"year\":1924,\"tags\":[\"local-history\"]}",
+      "contains": "draft"
+    },
+    {
+      "workflow_id": "submit-review",
+      "url": "http://127.0.0.1:19040/artifacts/00000000-0000-0000-0000-000000000001/submit",
+      "method": "POST",
+      "status": 404,
+      "body": "{}",
+      "contains": "not found"
+    },
+    {
+      "workflow_id": "decide-review",
+      "url": "http://127.0.0.1:19040/artifacts/00000000-0000-0000-0000-000000000001/review",
+      "method": "POST",
+      "status": 404,
+      "body": "{\"decision\":\"approve\",\"reviewer\":\"auditor\"}",
+      "contains": "not found"
+    },
+    {
+      "workflow_id": "search-export",
+      "url": "http://127.0.0.1:19040/collections/export?status=approved",
+      "method": "GET",
+      "status": 200,
+      "contains": "artifacts"
+    }
+  ]
+}

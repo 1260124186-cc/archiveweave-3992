@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "name": "archiveweave",
+  "summary": "面向档案馆的本地档案元数据整理、审核与检索服务",
+  "user_roles": [
+    "采编人员",
+    "审核人员",
+    "研究人员"
+  ],
+  "entities": [
+    "artifact",
+    "tag",
+    "review",
+    "collection"
+  ],
+  "workflows": [
+    {
+      "id": "intake-artifact",
+      "name": "录入档案",
+      "actor": "采编人员",
+      "entry": "POST /artifacts",
+      "steps": [
+        "校验标题摘要来源与标签",
+        "创建草稿并记录时间"
+      ],
+      "success": "返回可查询的草稿档案",
+      "failure": "缺少必填元数据时返回字段错误",
+      "verification": "HTTP 创建后读取档案详情"
+    },
+    {
+      "id": "submit-review",
+      "name": "提交审核",
+      "actor": "采编人员",
+      "entry": "POST /artifacts/{id}/submit",
+      "steps": [
+        "读取档案并验证完整性",
+        "推进到待审核状态"
+      ],
+      "success": "返回待审核档案",
+      "failure": "草稿缺少来源或标签时拒绝提交",
+      "verification": "提交后以状态过滤查询"
+    },
+    {
+      "id": "decide-review",
+      "name": "审核归档",
+      "actor": "审核人员",
+      "entry": "POST /artifacts/{id}/review",
+      "steps": [
+        "校验审核决定与审核意见",
+        "批准或退回档案并记录审核"
+      ],
+      "success": "批准条目进入公开检索",
+      "failure": "非法状态或退回缺少意见时返回错误",
+      "verification": "批准后公开查询能返回条目"
+    },
+    {
+      "id": "search-export",
+      "name": "检索导出",
+      "actor": "研究人员",
+      "entry": "GET /collections/export",
+      "steps": [
+        "解析筛选条件并检索批准条目",
+        "按更新时间和 ID 稳定排序后序列化"
+      ],
+      "success": "返回 JSON 集合",
+      "failure": "非法年份或过滤参数返回错误",
+      "verification": "请求筛选接口并检查 JSON 内容"
+    }
+  ],
+  "module_plan": [
+    {
+      "package": "internal/catalog",
+      "workflow_ids": [
+        "intake-artifact",
+        "submit-review",
+        "decide-review",
+        "search-export"
+      ]
+    },
+    {
+      "package": "internal/storage",
+      "workflow_ids": [
+        "intake-artifact",
+        "submit-review",
+        "decide-review",
+        "search-export"
+      ]
+    },
+    {
+      "package": "internal/httpapi",
+      "workflow_ids": [
+        "intake-artifact",
+        "submit-review",
+        "decide-review",
+        "search-export"
+      ]
+    },
+    {
+      "package": "internal/domain",
+      "workflow_ids": [
+        "intake-artifact",
+        "submit-review",
+        "decide-review",
+        "search-export"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "artifact intake API",
+      "workflow_ids": [
+        "intake-artifact"
+      ]
+    },
+    {
+      "name": "review transition API",
+      "workflow_ids": [
+        "submit-review",
+        "decide-review"
+      ]
+    },
+    {
+      "name": "collection search API",
+      "workflow_ids": [
+        "search-export"
+      ]
+    },
+    {
+      "name": "artifact repository",
+      "workflow_ids": [
+        "intake-artifact",
+        "submit-review",
+        "decide-review",
+        "search-export"
+      ]
+    }
+  ]
+}
