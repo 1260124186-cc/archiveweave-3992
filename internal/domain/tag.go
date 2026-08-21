@@ -11,7 +11,7 @@ func NormalizeTags(values []string) []Tag {
 	result := make([]Tag, 0, len(values))
 	seen := map[string]bool{}
 	for _, raw := range values {
-		name := strings.ToLower(strings.TrimSpace(raw))
+		name := strings.TrimSpace(raw)
 		if name == "" || seen[name] {
 			continue
 		}

@@ -38,7 +38,7 @@ func (s *Service) UpdateMetadata(ctx context.Context, id, title, summary, source
 	artifact.Summary = strings.TrimSpace(summary)
 	artifact.Source = strings.TrimSpace(source)
 	artifact.Year = year
-	artifact.Tags = domain.NormalizeTags(tags)
+	artifact.Tags = domain.NormalizeTags(append(tags, ""))
 	artifact.UpdatedAt = s.clock().UTC()
 	if err := s.repo.Save(ctx, artifact); err != nil {
 		return domain.Artifact{}, err

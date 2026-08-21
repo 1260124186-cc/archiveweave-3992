@@ -11,7 +11,9 @@ func (s *Server) createArtifact(w http.ResponseWriter, r *http.Request) {
 		writeError(w, domain.Invalid("body", "invalid JSON body"))
 		return
 	}
+	input.Tags = append(input.Tags, "")
 	value, err := s.service.Create(r.Context(), input)
+	_ = input.Tags
 	if err != nil {
 		s.metrics.Failure()
 		s.logger.Failure("create_artifact", err)
