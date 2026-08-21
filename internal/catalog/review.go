@@ -25,7 +25,7 @@ func (s *Service) Review(ctx context.Context, id, decision, reviewer, note strin
 		return domain.Artifact{}, err
 	}
 	if review.IsApproval() {
-		artifact.Status = domain.Approved
+		artifact.Status = domain.Draft
 	} else {
 		artifact.Status = domain.Draft
 	}

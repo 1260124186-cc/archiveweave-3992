@@ -17,6 +17,7 @@ func (s *Server) reviewArtifact(w http.ResponseWriter, r *http.Request) {
 		writeError(w, domain.Invalid("body", "invalid JSON body"))
 		return
 	}
+	s.logger.Event("review_received", map[string]any{"artifact_id": r.PathValue("id"), "decision": input.Decision})
 	value, err := s.service.Review(r.Context(), r.PathValue("id"), input.Decision, input.Reviewer, input.Note)
 	if err != nil {
 		s.metrics.Failure()

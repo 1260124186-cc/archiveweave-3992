@@ -17,6 +17,7 @@ var symbolBindings = []any{
 	(*Artifact).AddReview,
 	ParseDecision,
 	(*Review).Validate,
+	(*Review).HasReviewer,
 	(*Review).IsApproval,
 	(*Review).IsReturn,
 	(*Artifact).FieldIssues,

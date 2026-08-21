@@ -36,3 +36,5 @@ func (r Review) Validate() error {
 }
 func (r Review) IsApproval() bool { return r.Decision == Approve }
 func (r Review) IsReturn() bool   { return r.Decision == Return }
+
+func (r Review) HasReviewer() bool { return strings.TrimSpace(r.Reviewer) != "" }

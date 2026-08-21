@@ -74,6 +74,9 @@ func (s *JSONStore) getError(id string) error {
 	return nil
 }
 func (s *JSONStore) Save(ctx context.Context, artifact domain.Artifact) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	if err := s.ensureLoaded(); err != nil {
 		return err
 	}
