@@ -24,6 +24,9 @@ func (s *MemoryStore) List(ctx context.Context) ([]domain.Artifact, error) {
 	}), nil
 }
 func (s *MemoryStore) Get(ctx context.Context, id string) (domain.Artifact, error) {
+	if err := ctx.Err(); err != nil {
+		return domain.Artifact{}, err
+	}
 	return lockedRead(&s.gate, func() domain.Artifact { return cloneArtifact(s.values[id]) }), s.lookup(id)
 }
 func (s *MemoryStore) lookup(id string) error {

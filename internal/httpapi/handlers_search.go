@@ -1,7 +1,6 @@
 package httpapi
 
 import (
-	"context"
 	"example.com/archiveweave/internal/catalog"
 	"net/http"
 )
@@ -19,7 +18,7 @@ func (s *Server) listArtifacts(w http.ResponseWriter, r *http.Request) {
 		writeError(w, err)
 		return
 	}
-	values, err := s.service.List(context.Background(), query)
+	values, err := s.service.List(r.Context(), query)
 	if err != nil {
 		writeError(w, err)
 		return

@@ -58,6 +58,9 @@ func (s *JSONStore) Get(ctx context.Context, id string) (domain.Artifact, error)
 	if err := s.ensureLoaded(); err != nil {
 		return domain.Artifact{}, err
 	}
+	if err := ctx.Err(); err != nil {
+		return domain.Artifact{}, err
+	}
 	return lockedRead(&s.gate, func() domain.Artifact {
 		value, ok := s.values[id]
 		if !ok {
