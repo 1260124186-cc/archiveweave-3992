@@ -81,6 +81,9 @@ func (s *JSONStore) Save(ctx context.Context, artifact domain.Artifact) error {
 		return err
 	}
 	return lockedWrite(&s.gate, func() error {
+		if old, ok := s.values[artifact.ID]; ok {
+			artifact.Reviews = old.Reviews
+		}
 		s.values[artifact.ID] = cloneArtifact(artifact)
 		values := make([]domain.Artifact, 0, len(s.values))
 		for _, value := range s.values {

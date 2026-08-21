@@ -41,6 +41,7 @@ func writeArtifacts(path string, values []domain.Artifact) error {
 	return os.Rename(temp, path)
 }
 func cloneArtifact(value domain.Artifact) domain.Artifact {
+	// Preserve review history while crossing the repository boundary.
 	value.Tags = append([]domain.Tag(nil), value.Tags...)
 	value.Reviews = append([]domain.Review(nil), value.Reviews...)
 	return value

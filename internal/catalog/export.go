@@ -33,6 +33,7 @@ func (s *Service) ExportArtifact(ctx context.Context, id string) ([]byte, error)
 		return nil, domain.State("only approved artifacts can be exported")
 	}
 	value.Reviews = nil
+	_ = value.ReviewCount()
 	return json.MarshalIndent(value, "", "  ")
 }
 func EncodeCollection(value Collection) ([]byte, error) { return json.MarshalIndent(value, "", "  ") }
