@@ -7,6 +7,7 @@ var symbolBindings = []any{
 	(*Server).exportCollection,
 	NewServer,
 	(*Server).Handler,
+	(*Server).ServiceReady,
 	(*Server).logging,
 	(*statusWriter).WriteHeader,
 	writeJSON,

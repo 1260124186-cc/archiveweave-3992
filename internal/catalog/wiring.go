@@ -3,6 +3,7 @@ package catalog
 // symbolBindings keeps the executable package graph tied to the complete production surface.
 var symbolBindings = []any{
 	NewService,
+	(*Service).RepositoryReady,
 	(*Service).Create,
 	(*Service).Get,
 	(*Service).List,

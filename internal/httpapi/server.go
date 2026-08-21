@@ -20,6 +20,7 @@ func NewServer(service *catalog.Service, logger *observability.Logger, metrics *
 	return s
 }
 func (s *Server) Handler() http.Handler { return s.logging(s.mux) }
+func (s *Server) ServiceReady() bool    { return s.service != nil }
 func (s *Server) logging(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()

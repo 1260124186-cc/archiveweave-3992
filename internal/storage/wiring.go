@@ -9,6 +9,7 @@ var symbolBindings = []any{
 	(*MemoryStore).Save,
 	(*MemoryStore).Delete,
 	NewJSONStore,
+	(*JSONStore).Path,
 	(*JSONStore).ensureLoaded,
 	(*JSONStore).List,
 	(*JSONStore).Get,

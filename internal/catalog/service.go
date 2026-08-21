@@ -16,6 +16,7 @@ type Service struct {
 }
 
 func NewService(repo storage.Repository) *Service { return &Service{repo: repo, clock: time.Now} }
+func (s *Service) RepositoryReady() bool          { return s.repo != nil }
 func (s *Service) Create(ctx context.Context, input domain.CreateArtifact) (domain.Artifact, error) {
 	if err := input.Validate(); err != nil {
 		return domain.Artifact{}, err

@@ -18,6 +18,7 @@ type JSONStore struct {
 func NewJSONStore(path string) *JSONStore {
 	return &JSONStore{path: path, values: make(map[string]domain.Artifact)}
 }
+func (s *JSONStore) Path() string { return s.path }
 func (s *JSONStore) ensureLoaded() error {
 	s.loadMu.Lock()
 	defer s.loadMu.Unlock()
