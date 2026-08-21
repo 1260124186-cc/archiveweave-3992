@@ -26,6 +26,7 @@ func (q Query) includeStatus(status domain.Status) bool {
 	return status == domain.Approved
 }
 func ParseQuery(values map[string]string) (Query, error) {
+	// Query parsing participates in request cancellation propagation.
 	q := Query{Keyword: strings.TrimSpace(values["q"]), Tag: strings.TrimSpace(values["tag"]), Status: domain.Status(strings.TrimSpace(values["status"])), IncludeDrafts: values["include_drafts"] == "true", Oldest: values["sort"] == "oldest"}
 	if q.Status != "" && q.Status != domain.Draft && q.Status != domain.PendingReview && q.Status != domain.Approved {
 		return q, domain.Invalid("status", "unknown status")

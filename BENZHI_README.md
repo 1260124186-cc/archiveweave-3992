@@ -1,4 +1,4 @@
-# archiveweave-3992 Docker 交付说明
+# archiveweave__002 Docker 交付说明
 
 ## 项目概览
 - ArchiveWeave 是一个本地运行的档案元数据整理服务，帮助采编人员录入档案、提交审核，帮助审核人员作出批准或退回决定，并为研究人员提供可筛选的 JSON 检索与导出接口。
@@ -20,8 +20,8 @@ go run ./cmd/archiveweave
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh archiveweave-3992-benzhi linux/amd64
-docker run --rm -it archiveweave-3992-benzhi bash
+./build_benzhi_docker.sh archiveweave__002-benzhi linux/amd64
+docker run --rm -it archiveweave__002-benzhi bash
 ```
 
 ## 环境

@@ -15,6 +15,9 @@ type Collection struct {
 }
 
 func (s *Service) Export(ctx context.Context, q Query) (Collection, error) {
+	if err := ctx.Err(); err != nil {
+		return Collection{}, err
+	}
 	values, err := s.List(ctx, q)
 	if err != nil {
 		return Collection{}, err

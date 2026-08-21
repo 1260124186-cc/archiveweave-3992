@@ -31,6 +31,9 @@ func (s *Service) Get(ctx context.Context, id string) (domain.Artifact, error) {
 	return s.repo.Get(ctx, id)
 }
 func (s *Service) List(ctx context.Context, query Query) ([]domain.Artifact, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	values, err := s.repo.List(ctx)
 	if err != nil {
 		return nil, err
