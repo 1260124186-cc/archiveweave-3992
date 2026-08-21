@@ -13,6 +13,11 @@ func writeJSON(w http.ResponseWriter, status int, value any) {
 	_ = json.NewEncoder(w).Encode(value)
 }
 func writeError(w http.ResponseWriter, err error) {
+	status := statusForError(err)
+	writeJSON(w, status, map[string]any{"error": err.Error()})
+}
+
+func statusForError(err error) int {
 	status := http.StatusInternalServerError
 	var app domain.AppError
 	if errors.As(err, &app) {
@@ -25,7 +30,7 @@ func writeError(w http.ResponseWriter, err error) {
 			status = http.StatusConflict
 		}
 	}
-	writeJSON(w, status, map[string]any{"error": err.Error()})
+	return status
 }
 func decodeJSON(r *http.Request, target any) error {
 	decoder := json.NewDecoder(r.Body)

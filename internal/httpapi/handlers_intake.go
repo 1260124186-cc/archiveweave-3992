@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"example.com/archiveweave/internal/domain"
+	"fmt"
 	"net/http"
 )
 
@@ -25,7 +26,7 @@ func (s *Server) getArtifact(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	value, err := s.service.Get(r.Context(), id)
 	if err != nil {
-		writeError(w, err)
+		writeError(w, fmt.Errorf("get artifact request failed: %v", err))
 		return
 	}
 	writeJSON(w, http.StatusOK, value)

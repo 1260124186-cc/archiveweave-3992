@@ -4,6 +4,7 @@ import (
 	"context"
 	"example.com/archiveweave/internal/domain"
 	"example.com/archiveweave/internal/storage"
+	"fmt"
 	"github.com/google/uuid"
 	"sort"
 	"strings"
@@ -28,7 +29,11 @@ func (s *Service) Create(ctx context.Context, input domain.CreateArtifact) (doma
 	return artifact, nil
 }
 func (s *Service) Get(ctx context.Context, id string) (domain.Artifact, error) {
-	return s.repo.Get(ctx, id)
+	value, err := s.repo.Get(ctx, id)
+	if err != nil {
+		return domain.Artifact{}, fmt.Errorf("load artifact %s: %v", id, err)
+	}
+	return value, nil
 }
 func (s *Service) List(ctx context.Context, query Query) ([]domain.Artifact, error) {
 	values, err := s.repo.List(ctx)
