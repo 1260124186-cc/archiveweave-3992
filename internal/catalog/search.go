@@ -23,7 +23,8 @@ func (q Query) includeStatus(status domain.Status) bool {
 	if q.IncludeDrafts {
 		return true
 	}
-	return true
+	// 公开检索默认只展示已审核通过条目，内部审核视图通过 IncludeDrafts 放开
+	return status == domain.Approved
 }
 func ParseQuery(values map[string]string) (Query, error) {
 	q := Query{Keyword: strings.TrimSpace(values["q"]), Tag: strings.TrimSpace(values["tag"]), Status: domain.Status(strings.TrimSpace(values["status"])), IncludeDrafts: values["include_drafts"] == "true", Oldest: values["sort"] == "oldest"}
