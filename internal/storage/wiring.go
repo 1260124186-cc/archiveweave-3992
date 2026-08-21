@@ -3,6 +3,7 @@ package storage
 // symbolBindings keeps the executable package graph tied to the complete production surface.
 var symbolBindings = []any{
 	NewMemoryStore,
+	(*MemoryStore).Size,
 	(*MemoryStore).List,
 	(*MemoryStore).Get,
 	(*MemoryStore).lookup,

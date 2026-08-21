@@ -12,6 +12,7 @@ var symbolBindings = []any{
 	(*Service).UpdateMetadata,
 	touchAt,
 	(*Service).Review,
+	(*Service).ReviewHistoryLength,
 	(*Service).LatestReview,
 	ReviewSummary,
 	(*Service).Export,

@@ -34,5 +34,6 @@ func (r Review) Validate() error {
 	}
 	return nil
 }
-func (r Review) IsApproval() bool { return r.Decision == Approve }
-func (r Review) IsReturn() bool   { return r.Decision == Return }
+func ReviewPairKey(first, second Review) string { return first.ID + ":" + second.ID }
+func (r Review) IsApproval() bool               { return r.Decision == Approve }
+func (r Review) IsReturn() bool                 { return r.Decision == Return }

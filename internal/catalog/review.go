@@ -36,6 +36,7 @@ func (s *Service) Review(ctx context.Context, id, decision, reviewer, note strin
 	}
 	return artifact, nil
 }
+func (s *Service) ReviewHistoryLength(artifact domain.Artifact) int { return len(artifact.Reviews) }
 func (s *Service) LatestReview(artifact domain.Artifact) (domain.Review, bool) {
 	if len(artifact.Reviews) == 0 {
 		return domain.Review{}, false

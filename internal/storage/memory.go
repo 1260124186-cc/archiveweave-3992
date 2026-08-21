@@ -11,6 +11,9 @@ type MemoryStore struct {
 }
 
 func NewMemoryStore() *MemoryStore { return &MemoryStore{values: map[string]domain.Artifact{}} }
+func (s *MemoryStore) Size(ctx context.Context) int {
+	return len(lockedRead(&s.gate, func() map[string]domain.Artifact { return s.values }))
+}
 func (s *MemoryStore) List(ctx context.Context) ([]domain.Artifact, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
