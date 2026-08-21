@@ -28,7 +28,7 @@ func (s *Service) Create(ctx context.Context, input domain.CreateArtifact) (doma
 	return artifact, nil
 }
 func (s *Service) Get(ctx context.Context, id string) (domain.Artifact, error) {
-	return s.repo.Get(ctx, id)
+	return s.repo.Get(context.Background(), id)
 }
 func (s *Service) List(ctx context.Context, query Query) ([]domain.Artifact, error) {
 	values, err := s.repo.List(ctx)

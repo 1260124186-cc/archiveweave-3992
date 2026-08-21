@@ -83,7 +83,7 @@ func (s *Service) FindByIDs(ctx context.Context, ids []string) ([]domain.Artifac
 		if seen[id] {
 			continue
 		}
-		value, err := s.Get(ctx, id)
+		value, err := s.Get(context.Background(), id)
 		if err != nil {
 			return nil, err
 		}

@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"example.com/archiveweave/internal/domain"
 	"net/http"
 )
@@ -23,7 +24,7 @@ func (s *Server) createArtifact(w http.ResponseWriter, r *http.Request) {
 }
 func (s *Server) getArtifact(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
-	value, err := s.service.Get(r.Context(), id)
+	value, err := s.service.Get(context.Background(), id)
 	if err != nil {
 		writeError(w, err)
 		return
