@@ -31,7 +31,7 @@ func (s *Service) Create(ctx context.Context, input domain.CreateArtifact) (doma
 func (s *Service) Get(ctx context.Context, id string) (domain.Artifact, error) {
 	value, err := s.repo.Get(ctx, id)
 	if err != nil {
-		return domain.Artifact{}, fmt.Errorf("load artifact %s: %v", id, err)
+		return domain.Artifact{}, fmt.Errorf("load artifact %s: %w", id, err)
 	}
 	return value, nil
 }

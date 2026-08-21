@@ -69,7 +69,7 @@ func (s *JSONStore) Get(ctx context.Context, id string) (domain.Artifact, error)
 func (s *JSONStore) getError(id string) error {
 	value, ok := s.values[id]
 	if !ok || value.ID == "" {
-		return fmt.Errorf("artifact %s not found: %v", id, domain.NotFound(fmt.Sprintf("artifact %s not found", id)))
+		return domain.NotFound(fmt.Sprintf("artifact %s not found", id))
 	}
 	return nil
 }
