@@ -28,8 +28,15 @@ func (s *Service) Export(ctx context.Context, q Query) (Collection, error) {
 	return Collection{GeneratedAt: s.clock().UTC(), Query: QueryDescription(q), Count: len(values), Artifacts: values}, nil
 }
 func (s *Service) ExportArtifact(ctx context.Context, id string) ([]byte, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	value, err := s.repo.Get(ctx, id)
 	if err != nil {
+		return nil, err
+	}
+	// 取回档案后再次确认客户端未撤销，避免继续整理并写回已断开的请求。
+	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
 	if !value.IsPublic() {

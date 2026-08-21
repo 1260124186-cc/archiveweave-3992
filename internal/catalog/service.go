@@ -38,14 +38,22 @@ func (s *Service) List(ctx context.Context, query Query) ([]domain.Artifact, err
 	if err != nil {
 		return nil, err
 	}
-	filtered := filterArtifacts(values, query)
+	filtered := filterArtifacts(ctx, values, query)
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	sortArtifacts(filtered, query)
 	return filtered, nil
 }
-func filterArtifacts(values []domain.Artifact, q Query) []domain.Artifact {
+func filterArtifacts(ctx context.Context, values []domain.Artifact, q Query) []domain.Artifact {
 	result := make([]domain.Artifact, 0, len(values))
 	needle := strings.ToLower(strings.TrimSpace(q.Keyword))
 	for _, value := range values {
+		select {
+		case <-ctx.Done():
+			return result
+		default:
+		}
 		if !q.includeStatus(value.Status) {
 			continue
 		}

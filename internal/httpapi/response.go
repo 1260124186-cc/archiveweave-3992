@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"example.com/archiveweave/internal/domain"
@@ -13,6 +14,10 @@ func writeJSON(w http.ResponseWriter, status int, value any) {
 	_ = json.NewEncoder(w).Encode(value)
 }
 func writeError(w http.ResponseWriter, err error) {
+	// 客户端已撤销请求时不再写回错误响应，避免占用已断开的连接资源。
+	if errors.Is(err, context.Canceled) {
+		return
+	}
 	status := http.StatusInternalServerError
 	var app domain.AppError
 	if errors.As(err, &app) {
